@@ -1058,7 +1058,7 @@ Outfits: [same as the photos or e.g. her red lehenga, his ivory sherwani]
       <span class="envelope-thread" aria-hidden="true"><i class="thread-bow"></i><i class="thread-knot"></i><i class="thread-tassel"></i></span>
       <span class="envelope-seal" aria-hidden="true"><span class="wax-half wax-half-left"><img src="ganesha-cinematic.png" alt=""></span><span class="wax-half wax-half-right"><img src="ganesha-cinematic.png" alt=""></span><span class="wax-fallback">M &amp; A</span></span>
     </button>
-    <p class="opening-hint"><span class="hint-hand" aria-hidden="true">☟</span>Tap here to open</p>
+    <p class="opening-hint"><span class="hint-hand" aria-hidden="true">☟</span>Tap Ganesh to Open</p>
   </div>
   <div class="envelope-light" aria-hidden="true"></div><div class="opening-petals" id="openingPetals" aria-hidden="true"></div>
   <article class="opening-invitation-card" aria-hidden="true"><span class="invitation-card-flower">❀</span><div class="invitation-card-rule">✦ ─── ❧ ─── ✦</div><span class="invitation-card-flower bottom-flower">❀</span></article>
@@ -1069,7 +1069,7 @@ Outfits: [same as the photos or e.g. her red lehenga, his ivory sherwani]
 <header class="hero" id="home">
   <svg class="hero-flower left" viewBox="0 0 150 220" aria-hidden="true"><g fill="none" stroke="#b88955" stroke-width="1.1"><path d="M12 212 Q64 134 80 20 M30 178 Q4 140 14 117 Q41 132 38 158 M49 145 Q88 117 104 130 Q84 153 49 145 M64 101 Q30 70 43 51 Q70 70 64 101 M76 65 Q110 43 126 58 Q108 78 76 65"/><ellipse cx="80" cy="20" rx="8" ry="18" transform="rotate(18 80 20)"/><circle cx="80" cy="20" r="3"/></g></svg>
   <svg class="hero-flower right" viewBox="0 0 150 220" aria-hidden="true"><g fill="none" stroke="#b88955" stroke-width="1.1"><path d="M12 212 Q64 134 80 20 M30 178 Q4 140 14 117 Q41 132 38 158 M49 145 Q88 117 104 130 Q84 153 49 145 M64 101 Q30 70 43 51 Q70 70 64 101 M76 65 Q110 43 126 58 Q108 78 76 65"/><ellipse cx="80" cy="20" rx="8" ry="18" transform="rotate(18 80 20)"/><circle cx="80" cy="20" r="3"/></g></svg>
-  <div class="hero-inner" id="heroInner"><p class="hero-groom-parentage">श्री गोपाल भट्टराई तथा श्रीमती राधिका भट्टराईका सुपुत्र</p><h1><span class="hero-name hero-name-groom">Mani Bhattarai</span><span class="hero-amp" aria-label="heart">❤️</span><span class="hero-bride-parentage">श्री खेमानन्द बस्याल तथा श्रीमती शान्ति बस्यालकी सुपुत्री</span><span class="hero-name hero-name-bride">Anju Bashyal</span></h1><p class="hero-subtitle">विवाहको निमन्त्रणा</p><p class="hero-date">24 April 2027</p><button class="btn" id="saveDate">मिति सम्झनुहोस् <span aria-hidden="true">↓</span></button><div class="scroll-hint">थप हेर्न तल जानुहोस्</div></div>
+  <div class="hero-inner" id="heroInner"><p class="hero-groom-parentage">श्री गोपाल भट्टराई तथा श्रीमती राधिका भट्टराईका सुपुत्र</p><h1><span class="hero-name hero-name-groom">Mani Bhattarai</span><span class="hero-amp" aria-label="heart">❤️</span><span class="hero-bride-parentage">श्री खेमानन्द बस्याल तथा श्रीमती शान्ति बस्यालकी सुपुत्री</span><span class="hero-name hero-name-bride">Anju Bashyal</span></h1><p class="hero-subtitle">विवाहको निमन्त्रणा</p><div class="scroll-hint">थप हेर्न तल जानुहोस्</div></div>
 </header>
 
 <main>
@@ -1151,14 +1151,14 @@ const invitationRoute=routeSegment==='mrg'?'wedding':routeSegment==='rec'?'recep
 $$('[data-rsvp]').forEach(link=>link.classList.toggle('hidden',invitationRoute!=='both'&&link.dataset.rsvp!==invitationRoute));
 $$('[data-invitation-event]').forEach(card=>card.classList.toggle('hidden',invitationRoute!=='both'&&card.dataset.invitationEvent!==invitationRoute));
 if(invitationRoute!=='both')$$('[data-invitation-event]:not(.hidden) .event-number').forEach(number=>number.textContent='1');
-const heroSubtitle=$('.hero-subtitle'),heroDate=$('.hero-date'),footerDate=$('#footerDate'),finaleInvite=$('#finaleInvite');
+const heroSubtitle=$('.hero-subtitle'),footerDate=$('#footerDate'),finaleInvite=$('#finaleInvite');
 const weddingDateText='24 April 2027',receptionDateText='6 Dec 2026';
 if(invitationRoute==='reception'){
-  heroSubtitle.textContent='रिसेप्सनको निमन्त्रणा';heroDate.textContent=receptionDateText;
+  heroSubtitle.textContent='रिसेप्सनको निमन्त्रणा';
   footerDate.textContent='६ डिसेम्बर २०२६';finaleInvite.textContent='हाम्रो रिसेप्सनमा यहाँहरूलाई हार्दिक निमन्त्रणा छ।';
   const venueValues=$$('#venue .detail-value');if(venueValues[0])venueValues[0].textContent=receptionDateText;if(venueValues[1])venueValues[1].textContent='7:30 PM';
 }else if(invitationRoute==='both'){
-  heroSubtitle.textContent='विवाह तथा रिसेप्सनको निमन्त्रणा';heroDate.textContent='6 Dec 2026 · 24 Apr 2027';
+  heroSubtitle.textContent='विवाह तथा रिसेप्सनको निमन्त्रणा';
   footerDate.textContent='६ डिसेम्बर २०२६ · २४ अप्रिल २०२७';finaleInvite.textContent='हाम्रो विवाह तथा रिसेप्सनमा यहाँहरूलाई हार्दिक निमन्त्रणा छ।';
 }
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1172,10 +1172,10 @@ openBtn.addEventListener('pointermove',e=>{if(!finePointer||e.pointerType!=='mou
 openBtn.addEventListener('pointerleave',()=>{openBtn.style.setProperty('--tilt-x','0deg');openBtn.style.setProperty('--tilt-y','0deg')});
 function prepareHeroLetterReveal(){
   if(reduce)return;
-  const containers=[$('#home .hero-groom-parentage'),$('#home .hero-name-groom'),$('#home .hero-amp'),$('#home .hero-bride-parentage'),$('#home .hero-name-bride'),$('#home .hero-subtitle'),$('#home .hero-date')].filter(Boolean);
+  const containers=[$('#home .hero-groom-parentage'),$('#home .hero-name-groom'),$('#home .hero-amp'),$('#home .hero-bride-parentage'),$('#home .hero-name-bride'),$('#home .hero-subtitle')].filter(Boolean);
   let sequence=0;const segmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null;
   containers.forEach(container=>{const walker=document.createTreeWalker(container,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);nodes.forEach(node=>{const value=node.nodeValue;if(!value)return;const fragment=document.createDocumentFragment();const parts=segmenter?[...segmenter.segment(value)].map(part=>part.segment):Array.from(value);parts.forEach(part=>{const letter=document.createElement('span');letter.className='door-letter';letter.style.setProperty('--letter-delay',(sequence++*.028)+'s');letter.textContent=/^\s+$/.test(part)?' ':part;fragment.append(letter)});node.replaceWith(fragment)})});
-  sequence+=10;[$('#home #saveDate'),$('#home .scroll-hint')].filter(Boolean).forEach(phrase=>{phrase.classList.add('door-text-block');phrase.style.setProperty('--letter-delay',(sequence*.045)+'s');sequence+=10});
+  sequence+=10;[$('#home .scroll-hint')].filter(Boolean).forEach(phrase=>{phrase.classList.add('door-text-block');phrase.style.setProperty('--letter-delay',(sequence*.045)+'s');sequence+=10});
 }
 function playDoorConch(){
   const audio=$('#doorConchAudio');if(!audio||introPlaybackStarted||!audio.paused)return;
@@ -1198,7 +1198,6 @@ openBtn.addEventListener('click',openInvitation);
 musicToggle.addEventListener('click',()=>{openingAudio.muted=!openingAudio.muted;musicToggle.setAttribute('aria-pressed',String(openingAudio.muted));musicToggle.setAttribute('aria-label',openingAudio.muted?'Unmute wedding music':'Mute wedding music');musicToggle.querySelector('span').textContent=openingAudio.muted?'♪':'♫'});
 document.addEventListener('keydown',e=>{if(opened||e.key!=='Tab')return;if(document.activeElement!==openBtn){e.preventDefault();openBtn.focus()}else{e.preventDefault()}});
 document.body.classList.add('locked');
-$('#saveDate').addEventListener('click',()=>$('#countdown').scrollIntoView({behavior:reduce?'auto':'smooth'}));
 // Date-only countdown: start of 24 April 2027 in fixed +05:30 IST; no ceremony time was supplied.
 const weddingTarget=new Date('2027-04-24T00:00:00+05:30').getTime(),receptionTarget=new Date('2026-12-06T00:00:00+05:30').getTime();
 const countdownTarget=invitationRoute==='wedding'?weddingTarget:invitationRoute==='reception'?receptionTarget:(Date.now()<receptionTarget?receptionTarget:weddingTarget);
@@ -1350,6 +1349,7 @@ body.invitation-home-reveal #home .hero-inner{visibility:visible}
 .person-card .bio{text-align:center}
 .grand-finale .footer-names{font-size:clamp(2rem,5vw,3.4rem);line-height:1.2;display:flex;align-items:center;justify-content:center;gap:.25em;flex-wrap:wrap;color:#641D2B}
 @media(max-width:480px){.hero-ganesha{width:88px;margin-bottom:12px}.hero-ganesha img{height:72px}.hero h1{font-size:clamp(2.4rem,10.5vw,3.6rem);gap:8px}.person-card{padding:14px}.person-card .portrait{width:min(100%,245px)}}
+@media(max-width:480px){.hero{padding:42px 0 34px}.hero:before{width:min(96vw,780px);height:min(96vw,780px)}.hero:after{width:min(88vw,690px);height:min(88vw,690px)}.hero-inner{padding:8px 0}.hero h1{font-size:clamp(1.9rem,8vw,3rem);gap:4px}.hero h1 .hero-amp{margin:2px 0;font-size:clamp(1.8rem,7vw,2.4rem)}.hero-subtitle{margin:10px 0 0;font-size:clamp(1.1rem,5vw,1.4rem)}.hero .scroll-hint{gap:3px;margin-top:12px!important;font-size:12px!important;letter-spacing:.08em!important}.hero .scroll-hint:after{height:14px}}
 @media(prefers-reduced-motion:reduce){.hero-ganesha img{filter:none}}
 </style>
 <style id="reference-folio-opening">
@@ -1427,7 +1427,7 @@ body.invitation-home-reveal #home .hero-inner{visibility:visible}
 .envelope-front{z-index:4;inset:29% 1% 5%;clip-path:polygon(0 0,50% 48%,100% 0,100% 100%,0 100%);background:radial-gradient(ellipse at 50% 75%,rgba(255,255,255,.38),transparent 60%),repeating-linear-gradient(0deg,rgba(121,89,53,.025) 0 1px,transparent 1px 4px),linear-gradient(115deg,#f7efdf,#e9dbc1 52%,#f4ead8);box-shadow:inset 0 0 0 1px rgba(171,130,65,.4)}
 .envelope-flap{z-index:5;top:5%;left:1%;width:98%;height:57%;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transform-style:preserve-3d;backface-visibility:hidden;border-top:1px solid #dbb96e;background:repeating-linear-gradient(0deg,rgba(112,79,44,.025) 0 1px,transparent 1px 4px),linear-gradient(180deg,#faf1dc,#e8d8ba);filter:drop-shadow(0 5px 5px rgba(31,8,18,.16))}
 .envelope-flap:after{content:"";position:absolute;inset:0;clip-path:inherit;opacity:0;background:repeating-linear-gradient(45deg,transparent 0 9px,rgba(239,201,125,.25) 9px 10px),linear-gradient(135deg,#771a2a,#a72d35 56%,#5d1426);transition:opacity .2s}.envelope-stamp{position:absolute;top:9%;right:12%;display:flex;width:clamp(34px,8vw,46px);height:clamp(36px,8vw,48px);align-items:center;justify-content:center;flex-direction:column;border:1px dashed #aa7c37;outline:1px solid rgba(170,124,55,.55);outline-offset:-4px;background:#f7ecd5;color:#8f2b34;font:18px/1 'Noto Serif Devanagari',serif}.envelope-stamp small{margin-top:3px;color:#8b6a36;font-size:8px}.envelope-postmark{position:absolute;top:27%;right:7%;display:grid;width:clamp(52px,12vw,66px);height:clamp(52px,12vw,66px);place-content:center;border:1px solid rgba(132,49,47,.65);border-radius:50%;color:#873034;font:500 clamp(7px,1.7vw,9px)/1.25 var(--sans);letter-spacing:.015em;text-align:center;transform:rotate(8deg)}
-.envelope-name-line{position:absolute;right:8%;bottom:27%;left:8%;color:#6e1f2f;font:600 clamp(20px,5vw,36px)/1.18 'Noto Serif Devanagari',serif;text-shadow:0 1px 0 #fff8e9}.envelope-name-line i{color:#bd8e42;font:italic 600 .8em var(--serif)}.envelope-blessing{position:absolute;right:0;bottom:15%;left:0;color:#9b7440;font:500 clamp(11px,2.4vw,15px)/1.2 'Noto Serif Devanagari',serif;letter-spacing:.14em}
+.envelope-name-line{position:absolute;right:calc(50% + clamp(6px,2vw,12px));bottom:10%;left:auto;width:max-content;color:#6e1f2f;font:600 clamp(20px,5vw,36px)/1.18 'Noto Serif Devanagari',serif;text-align:right;text-shadow:0 1px 0 #fff8e9;white-space:nowrap}.envelope-name-line i{color:#bd8e42;font:italic 600 .8em var(--serif)}.envelope-blessing{position:absolute;right:auto;bottom:7%;left:66%;width:max-content;transform:translateX(-50%);color:#8b1e2d;font:500 clamp(11px,2.4vw,15px)/1.2 'Noto Serif Devanagari',serif;letter-spacing:.14em;white-space:nowrap}
 .envelope-thread{z-index:7;inset:0}.envelope-thread:before,.envelope-thread:after{content:"";position:absolute;display:block;pointer-events:none;background:linear-gradient(90deg,#9a6827,#ffe7a2 46%,#b27b32 75%,#f3d787);box-shadow:0 1px 3px #55211d80}.envelope-thread:before{top:0;bottom:0;left:calc(50% - 2px);width:4px}.envelope-thread:after{top:53%;right:0;left:0;height:4px;background:linear-gradient(180deg,#a7722d,#f9df92 46%,#bf8a3e)}.thread-bow{position:absolute;top:calc(53% - 11px);left:calc(50% - 23px);width:22px;height:18px;border:3px solid #f4d781;border-radius:78% 12% 72% 20%;transform:rotate(26deg);box-shadow:0 1px 3px #32101d}.thread-bow:after{content:"";position:absolute;top:-3px;left:16px;width:22px;height:18px;border:3px solid #dcb967;border-radius:12% 78% 20% 72%;transform:rotate(-44deg)}.thread-knot{position:absolute;top:calc(53% - 4px);left:calc(50% - 4px);width:10px;height:9px;border-radius:50%;background:radial-gradient(circle at 30% 28%,#fff0b4,#bd812e 76%);box-shadow:0 1px 3px #36101c}.thread-tassel{position:absolute;top:calc(53% + 3px);left:calc(50% + 8px);width:2px;height:clamp(20px,5vw,29px);background:#d6ad59;transform:rotate(-15deg);transform-origin:top}.thread-tassel:after{content:"";position:absolute;bottom:-3px;left:-4px;width:9px;height:8px;border-radius:50% 50% 70% 70%;background:linear-gradient(90deg,#a76c2b,#f2d27d,#a76c2b)}
 .envelope-seal{z-index:8;top:53%;left:50%;width:clamp(48px,13vw,66px);aspect-ratio:1;overflow:hidden;border:2px solid #edcd7c;border-radius:50%;background:radial-gradient(circle at 30% 25%,#bd5250,#842530 70%,#641724);box-shadow:0 3px 8px rgba(34,7,16,.48),inset 0 0 0 3px rgba(246,215,146,.22);transform:translate(-50%,-50%)}.wax-half{position:absolute;inset:0;display:block;overflow:hidden}.wax-half img{width:100%;height:100%;object-fit:cover;object-position:center 37%;mix-blend-mode:screen;filter:brightness(1.22) saturate(.72)}.wax-half-left{clip-path:polygon(0 0,50% 0,43% 23%,55% 40%,45% 54%,53% 71%,44% 100%,0 100%)}.wax-half-right{clip-path:polygon(50% 0,100% 0,100% 100%,44% 100%,53% 72%,43% 55%,54% 40%,44% 23%)}.wax-fallback{position:absolute;inset:0;display:grid;place-items:center;color:#f5dc9c;font:600 11px var(--serif);letter-spacing:.06em;text-shadow:0 1px 2px #4c101d}
 .envelope-light{position:absolute;z-index:4;left:50%;top:46%;width:min(85vw,560px);aspect-ratio:1.45;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(ellipse,rgba(255,215,133,.48),rgba(247,169,74,.15) 42%,transparent 72%);transform:translate(-50%,-50%) scale(.66)}
@@ -1449,6 +1449,19 @@ body.invitation-home-reveal #home .hero-inner{visibility:visible}
 @keyframes sealCoreFade{to{opacity:0}}@keyframes hintPulse{0%,100%{opacity:.82;transform:scale(1)}50%{opacity:1;transform:scale(1.025)}}
 #opening.is-opening .envelope-seal{animation:sealCoreFade .4s ease-in .7s both}#opening.is-opening .thread-bow{animation:none}
 @media(prefers-reduced-motion:reduce){#opening .thread-bow,#opening .opening-hint{animation:none!important}}
+</style>
+<style id="envelope-interaction-polish">
+#opening .invitation-envelope-button{transition:scale .34s cubic-bezier(.2,.8,.2,1),filter .34s ease}
+#opening .envelope-flap{transition:transform .38s cubic-bezier(.2,.7,.25,1)}
+#opening .envelope-seal{animation:sealGlimmer 4.2s ease-in-out infinite;transition:transform .32s ease,box-shadow .32s ease}
+@keyframes sealGlimmer{0%,76%,100%{filter:drop-shadow(0 0 0 rgba(255,221,145,0))}84%{filter:drop-shadow(0 0 9px rgba(255,221,145,.8))}}
+@media(hover:hover) and (pointer:fine){
+ #opening:not(.is-opening) .invitation-envelope-button:hover,#opening:not(.is-opening) .invitation-envelope-button:focus-visible{scale:1.025;filter:drop-shadow(0 12px 18px rgba(255,202,121,.2));animation-play-state:paused}
+ #opening:not(.is-opening) .invitation-envelope-button:hover .envelope-flap,#opening:not(.is-opening) .invitation-envelope-button:focus-visible .envelope-flap{transform:rotateX(-7deg)}
+ #opening:not(.is-opening) .invitation-envelope-button:hover .envelope-seal,#opening:not(.is-opening) .invitation-envelope-button:focus-visible .envelope-seal{transform:translate(-50%,-50%) scale(1.1);box-shadow:0 0 0 5px rgba(255,224,151,.3),0 0 20px 8px rgba(255,213,132,.55),0 3px 8px rgba(34,7,16,.48),inset 0 0 0 3px rgba(246,215,146,.22)}
+}
+#opening:not(.is-opening) .invitation-envelope-button:active{scale:.985;filter:brightness(1.08)}
+@media(prefers-reduced-motion:reduce){#opening .invitation-envelope-button,#opening .envelope-flap,#opening .envelope-seal{transition:none!important;animation:none!important}}
 </style>
 <style id="our-memories-styles">
 #our-memories{overflow:clip;background:linear-gradient(180deg,#fffaf2 0%,#f8eee7 52%,#fff8ef 100%)!important}
